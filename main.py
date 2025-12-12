@@ -90,6 +90,7 @@ df.drop(columns=["deck"], inplace=True)
 df.drop(columns=["alive"], inplace=True)
 df.drop(columns=["class"], inplace=True)
 df.drop(columns=["adult_male"], inplace=True)
+df.drop(columns=["embark_town"], inplace=True)
 
 df["FamilySize"] = df["sibsp"] + df["parch"] + 1
 df.drop(columns=['sibsp', 'parch'], inplace=True)
@@ -98,7 +99,6 @@ df["IsAlone"] = df["FamilySize"] == 1
 le_sex = LabelEncoder()
 df["sex"] = le_sex.fit_transform(df["sex"])
 df = pd.get_dummies(df, columns=['embarked'], prefix='embarked')
-df = pd.get_dummies(df, columns=['embark_town'], prefix='embark_town')
 df = pd.get_dummies(df, columns=['who'], prefix='who')
 
 # for column in skewed_features :
